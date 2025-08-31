@@ -1,0 +1,43 @@
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.ArrayList;
+import java.util.Scanner;
+
+
+public class Main {
+    public static void main(String[] args) {
+        try {
+            File file = new File("/Users/gooby/IdeaProjects/highest grade with file/src/grades.txt");
+            ArrayList<String> names = new ArrayList<>();
+            ArrayList<Integer> scores = new ArrayList<>();
+
+            Scanner scanner = new Scanner(file);
+            int index = 0;
+            int highestGrade = 0;
+            String name = "";
+
+            while (scanner.hasNext()) {
+                name = scanner.next();
+                int grade = scanner.nextInt();
+                names.add(name);
+                scores.add(grade);
+
+                for (int i = 0; i < scores.size(); i++){
+                    if (highestGrade < scores.get(i)){
+                        highestGrade = scores.get(i);
+                        index = i;
+                    }
+                }
+            }
+            System.out.println(names.get(index) + ": " + highestGrade);
+        }
+
+
+        catch (FileNotFoundException e) {
+            System.out.println("File not found");
+
+        }
+
+
+    }
+}
