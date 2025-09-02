@@ -1,0 +1,54 @@
+interface Animal {
+    void makeSound();
+    void move();
+}
+
+class Creature {
+    protected String name;
+    public Creature(String name) {
+        this.name = name;
+    }
+
+    public void sleep() {
+        System.out.println(name + " is sleeping.");
+    }
+}
+
+class Dog extends Creature implements Animal {
+    public Dog(String name) {
+        super(name);
+    }
+    public void makeSound() {
+        System.out.println(name + " says: woof!");
+    }
+    public void move() {
+        System.out.println(name + " runs on four legs.");
+    }
+}
+
+class Bird extends Creature implements Animal {
+    public Bird(String name) {
+        super(name);
+    }
+    public void makeSound() {
+        System.out.println(name + " chirps melodiously.");
+    }
+    public void move() {
+        System.out.println(name + " flies through the sky.");
+    }
+}
+
+public class AnimalDemo{
+    public static void main(String[] args) {
+        Animal dog = new Dog("Buddy");
+        Animal bird = new Bird("Tweety");
+
+        dog.makeSound();
+        dog.move();
+        ((Creature) dog).sleep();
+
+        bird.makeSound();
+        bird.move();
+        ((Creature) bird).sleep();
+    }
+}
